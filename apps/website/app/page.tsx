@@ -1,29 +1,12 @@
 import Link from "next/link";
+import { SearchPlatforms, SearchProject } from "../components/search-platforms";
+import { ScrollReveals } from "../components/scroll-reveals";
 import { EditorialImage } from "../components/editorial-image";
 import { Artwork } from "../components/artwork";
 import { SiteHeader } from "../components/site-header";
 import { SiteFooter } from "../components/site-footer";
 import { bookingUrl, projects, services, siteUrl } from "../lib/content";
 
-function Arrow({ down = false }: { down?: boolean }) {
-  return (
-    <span className="arrow" aria-hidden="true">
-      {down ? "↓" : "↗"}
-    </span>
-  );
-}
-function GuestbookExcerpt() {
-  return (
-    <div className="guestbook-excerpt" lang="nb">
-      <p className="eyebrow">Fra gjesteboken</p>
-      <blockquote>“Er kjempe fornøyd kjapp levering”</blockquote>
-      <p>Roald · 8. desember 2022</p>
-      <a className="text-link" href="https://utroligsalven.no/pages/gjestebok">
-        Søk i gjesteboken <Arrow />
-      </a>
-    </div>
-  );
-}
 export default function Home() {
   const organization = {
     "@context": "https://schema.org",
@@ -42,28 +25,32 @@ export default function Home() {
   return (
     <>
       <SiteHeader />
+      <ScrollReveals />
       <main id="content">
         <section
           className="hero homepage-opening wrap"
           aria-labelledby="hero-title"
         >
-          <div className="hero-copy">
+          <div className="ambient-light" aria-hidden="true">
+            <span />
+            <span />
+          </div>
+          <div className="hero-copy" data-reveal>
             <p className="eyebrow">Fathom · Creative commerce studio</p>
             <h1 id="hero-title">
-              We design the store between <em>“I want that”</em> and{" "}
-              <em>“it’s mine.”</em>
+              Fathom is a very creative AI studio in Bangalore.
             </h1>
             <p className="hero-description">
-              Fathom is a creative commerce studio in Bangalore. We help brands
-              grow online revenue through storefront design, conversion
-              optimisation and generative search.
+              We help brands grow revenue by designing better Shopify stores,
+              making them easier to buy from, and helping shoppers find them
+              through AI search.
             </p>
             <div className="hero-actions">
               <a className="button" href={bookingUrl}>
-                Talk about your store <Arrow />
+                Talk about your store
               </a>
               <a className="text-link" href="#work">
-                Explore the work <Arrow down />
+                Explore the work
               </a>
             </div>
             <p className="hero-location">
@@ -102,26 +89,24 @@ export default function Home() {
           <div className="featured-projects">
             {projects.slice(0, 3).map((project, index) => (
               <article
+                data-reveal
                 className={`project project-${index}`}
                 key={project.name}
               >
                 {project.artwork ? (
                   <a
                     className="project-image"
+                    data-work-scene
+                    data-work-pointer
                     href={project.url}
                     aria-label={`Visit ${project.name} store`}
                   >
                     <Artwork
                       name={project.artwork}
                       alt={project.artworkAlt ?? "Conceptual editorial artwork"}
-                      sizes={
-                        index === 0 ? "94vw" : "(max-width:700px) 100vw, 47vw"
-                      }
+                      sizes="(max-width:700px) 90vw, 62vw"
                     />
                     <span className="art-label">Concept study</span>
-                    <span className="project-open" aria-hidden="true">
-                      ↗
-                    </span>
                   </a>
                 ) : null}
                 <div className="project-caption">
@@ -136,7 +121,7 @@ export default function Home() {
                       href={project.url}
                       aria-label={`Visit ${project.name} store`}
                     >
-                      Visit store <Arrow />
+                      Visit store
                     </a>
                   </div>
                 </div>
@@ -159,9 +144,7 @@ export default function Home() {
                       sizes="(max-width:700px) 90vw, 40vw"
                     />
                   </details>
-                ) : (
-                  <GuestbookExcerpt />
-                )}
+                ) : null}
               </article>
             ))}
           </div>
@@ -171,12 +154,14 @@ export default function Home() {
             </p>
             {projects.slice(3).map((project) => (
               <a
+                data-reveal
+                data-work-pointer
                 className={`index-row ${project.artwork ? "with-artwork" : "text-only"}`}
                 key={project.name}
                 href={project.url}
               >
                 {project.artwork ? (
-                  <div className="index-art">
+                  <div className="index-art" data-work-scene>
                     <Artwork
                       name={project.artwork}
                       alt={project.artworkAlt ?? "Conceptual editorial artwork"}
@@ -186,9 +171,7 @@ export default function Home() {
                 ) : null}
                 <h3>{project.name}</h3>
                 <p>{project.caption}</p>
-                <span className="index-visit">
-                  Visit store <Arrow />
-                </span>
+                <span className="index-visit">Visit store</span>
               </a>
             ))}
           </div>
@@ -214,9 +197,13 @@ export default function Home() {
                 </a>
               ))}
             </div>
+            <p className="capability-note">
+              Shopify development · Storefront design · Conversion optimisation
+            </p>
             <div className="service-track">
               {services.map((service) => (
                 <article
+                  data-reveal
                   className="service-card"
                   key={service.id}
                   id={service.id}
@@ -245,7 +232,8 @@ export default function Home() {
             <h2 id="geo-title">A new way to be found.</h2>
             <p>Generative search & paid AI media</p>
           </div>
-          <div className="geo-composition">
+          <SearchPlatforms />
+          <div className="geo-composition" data-reveal>
             <Artwork
               name="geo-discovery"
               alt="Conceptual discovery study: a brass optical lens brings a cobalt sphere into focus among ivory blocks."
@@ -263,14 +251,15 @@ export default function Home() {
                 make the information behind those answers clearer.
               </p>
               <Link href="/ai-media/" className="text-link">
-                Explore GEO & AI media <Arrow />
+                Explore GEO & AI media
               </Link>
             </div>
           </div>
+          <SearchProject />
           <div className="secondary-service" id="paid-media">
             <p>Research first. Clear scope. Evidence you can open.</p>
             <Link href="/ai-media/" className="text-link">
-              Our visibility baseline <Arrow />
+              Our visibility baseline
             </Link>
           </div>
         </section>
@@ -299,7 +288,7 @@ export default function Home() {
               details we keep coming back to.
             </p>
           </div>
-          <div className="studio-artworks">
+          <div className="studio-artworks" data-reveal>
             <figure className="studio-wide">
               <Artwork
                 name="studio-veranda"
@@ -325,7 +314,7 @@ export default function Home() {
           id="contact"
           aria-labelledby="contact-title"
         >
-          <div className="invitation-art">
+          <div className="invitation-art" data-reveal>
             <Artwork
               name="contact-doorway"
               alt="Coral and moss-green sculptural chairs angled toward a small table, an invitation to a conversation."
@@ -347,7 +336,7 @@ export default function Home() {
               agree on what’s worth fixing first.
             </p>
             <a className="button" href={bookingUrl}>
-              Talk about my store <Arrow />
+              Talk about my store
             </a>
             <p className="small">
               30-minute discovery call. Scope and quote before work begins.

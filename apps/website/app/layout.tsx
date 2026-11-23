@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
 import { siteUrl } from "../lib/content";
+import "lenis/dist/lenis.css";
 import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: "Fathom — Ecommerce Design & Optimisation Studio, Bangalore",
   description:
-    "Fathom is an independent creative commerce studio in Bangalore. Storefront design, Shopify development, conversion optimisation and generative search.",
+    "We help brands grow revenue by designing better Shopify stores, making them easier to buy from, and helping shoppers find them through AI search.",
   alternates: { canonical: "/" },
   openGraph: {
     title: "Fathom — Creative commerce studio",
-    description: "We design the store between ‘I want that’ and ‘it’s mine.’",
+    description: "Fathom is a very creative AI studio in Bangalore.",
     url: siteUrl,
     siteName: "Fathom",
     type: "website",

@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { Wordmark } from "./wordmark";
+import { MotionControls } from "./motion-controls";
 import { bookingUrl } from "../lib/content";
 export function SiteFooter() {
   return (
@@ -10,20 +12,21 @@ export function SiteFooter() {
       <a className="closing-link" href={bookingUrl}>
         Let’s look at
         <br />
-        your store.<span aria-hidden="true">↗</span>
+        your store.
       </a>
       <div className="footer-bottom">
-        <Link href="/" className="wordmark" aria-label="Fathom home">
-          fathom.
+        <Link href="/" className="footer-brand" aria-label="Fathom home">
+          <Wordmark />
         </Link>
         <p>
           Independent creative
           <br />
           commerce studio
         </p>
-        <Link href="/ai-media/">GEO & paid AI media ↗</Link>
-        <a href="#content">Back to top ↑</a>
+        <Link href="/ai-media/">GEO & paid AI media </Link>
+        <a href="#content">Back to top </a>
         <p>© 2026 Fathom</p>
+        <MotionControls />
       </div>
     </footer>
   );

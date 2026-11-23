@@ -1,10 +1,11 @@
 import Link from "next/link";
+import { Wordmark } from "./wordmark";
 import { bookingUrl } from "../lib/content";
 export function SiteHeader() {
   return (
     <header className="site-header wrap">
       <Link className="brand" href="/" aria-label="Fathom home">
-        <span className="wordmark">fathom.</span>
+        <Wordmark />
       </Link>
       <p className="header-note">
         Independent studio.
@@ -17,7 +18,7 @@ export function SiteHeader() {
         <Link href="/#studio">Studio</Link>
         <Link href="/#geo">GEO</Link>
         <a className="nav-contact" href={bookingUrl}>
-          Let’s talk <span aria-hidden="true">↗</span>
+          Let’s talk
         </a>
       </nav>
     </header>

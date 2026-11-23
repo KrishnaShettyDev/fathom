@@ -7,10 +7,12 @@ import json
 root = Path(__file__).resolve().parents[1] / 'out'
 class Page(HTMLParser):
     def __init__(self, html):
-        super().__init__(); self.links=[]; self.ids=set(); self.images=[]; self.h1=0; self.forms=0; self.schemas=[]; self.schema=False
+        super().__init__(); self.links=[]; self.ids=set(); self.images=[]; self.h1=0; self.forms=0; self.schemas=[]; self.schema=False; self.text=[]; self.hidden_text=False; self.elements=[]
         self.feed(html)
     def handle_starttag(self, tag, attrs):
         data=dict(attrs)
+        self.elements.append((tag,data))
+        if tag in ('script','style'): self.hidden_text=True
         if data.get('id'): self.ids.add(data['id'])
         if tag=='a': self.links.append(data.get('href',''))
         if tag=='img': self.images.append(data)
@@ -19,14 +21,27 @@ class Page(HTMLParser):
         if tag=='script' and data.get('type')=='application/ld+json': self.schema=True
     def handle_endtag(self,tag):
         if tag=='script':self.schema=False
+        if tag in ('script','style'): self.hidden_text=False
     def handle_data(self,data):
         if self.schema:self.schemas.append(json.loads(data))
+        if not self.hidden_text:self.text.append(data)
 
-home=Page((root/'index.html').read_text())
+home_html=(root/'index.html').read_text()
+home=Page(home_html)
+assert any(tag=='button' and data.get('class')=='motion-toggle' and data.get('type')=='button' for tag,data in home.elements), 'Accessible motion toggle missing'
+assert sum(data.get('class')=='wordmark-sheen' and data.get('aria-hidden')=='true' for tag,data in home.elements)==2, 'Both wordmarks need decorative sheen'
+assert sum('data-work-scene' in data for tag,data in home.elements)==6, 'All six work artwork containers are preserved'
+assert any(data.get('class')=='ambient-light' and data.get('aria-hidden')=='true' for tag,data in home.elements), 'Ambient layer must be decorative'
 media=Page((root/'ai-media/index.html').read_text())
 expected={'https://secretsbyb.com','https://softrshop.com','https://utroligsalven.no/','https://www.norskuniform.no','https://www.indigoslo.no/','https://my1ofnorway.no/','https://www.medikomp.no/'}
 assert expected.issubset(home.links), 'Missing store destinations in rendered HTML'
 for page in (home,media):
+    visible_text=' '.join(page.text)
+    assert not any(char in visible_text for char in '↗↑↓←→'), 'Remove decorative arrow glyphs'
+    assert 'https://northernautoglasslondon.ca/' in page.links, 'SEO/GEO project missing'
+    logos=[image for image in page.images if image.get('src','').startswith('/logos/')]
+    assert len(logos)==8 and len({image['src'] for image in logos})==8, 'Eight distinct AI platform marks required'
+    assert 'Shopify certified' not in visible_text, 'Unverified credential must not be published'
     assert page.h1==1, 'Exactly one main heading per page'
     assert not page.forms, 'Do not ship a nonfunctional enquiry form'
     assert 'https://calendly.com/fathom040/30min' in page.links, 'Preserve working booking destination'
@@ -42,6 +57,12 @@ for page in (home,media):
         assert 'alt' in image and image.get('width') and image.get('height'), 'Image missing alternative text or dimensions'
         assert image['alt'], 'Editorial images need descriptive alternative text'
         assert (root/image['src'].lstrip('/')).is_file(), f'Missing image: {image["src"]}'
+assert 'Fathom is a very creative AI studio in Bangalore.' in ' '.join(' '.join(home.text).split()), 'Conversational hero missing'
+assert 'We help brands grow revenue by designing better Shopify stores, making them easier to buy from, and helping shoppers find them through AI search.' in ' '.join(' '.join(home.text).split()), 'Requested hero description missing'
+assert not any(text in ' '.join(home.text) for text in ['Fra gjesteboken', 'Er kjempe fornøyd', 'Roald', 'Søk i gjesteboken']), 'Removed guestbook excerpt returned'
+expected_logos={'chatgpt-color', 'claude-color', 'gemini-color', 'perplexity-color', 'copilot-color', 'metaai-color', 'grok', 'deepseek-color'}
+for page in (home,media):
+    assert {Path(i['src']).stem for i in page.images if i['src'].startswith('/logos/')} == expected_logos, 'Use original-colour platform variants'
 hero=next(i for i in home.images if 'hero-store-terminal-v2-' in i['src'])
 assert hero.get('fetchpriority')=='high' and hero.get('loading')=='eager', 'Prioritize the homepage hero artwork'
 assert all(i.get('loading')=='lazy' for i in home.images if i is not hero), 'Lazy-load remaining imagery'
@@ -64,4 +85,4 @@ for foreground,background in [('60635d','f7f5f0'),('60634c','f7f5f0'),('60635d',
     ratio=(b+.05)/(a+.05)
     assert ratio>=4.5, f'Contrast fails: {ratio}'
     print(f'Contrast #{foreground}/#{background}: {ratio:.2f}:1')
-print('PASS: approved homepage hero, 13 integrated sculptural artworks, 7 stores, booking on both pages, internal anchors, semantics, image loading/assets, organization metadata, and text contrast.')
+print('PASS: approved homepage hero, 13 integrated sculptural artworks, 7 stores, booking on both pages, internal anchors, semantics, image loading/assets, organization metadata, AI logos, SEO/GEO reference, arrow-free content, and text contrast.')

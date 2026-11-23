@@ -63,3 +63,14 @@ The export verifier checks all 13 replacement artworks, rejects the old imagery,
 preserves the hero priority, checks seven store links and booking on both pages,
 resolves internal anchors, and checks image dimensions, alternatives and text
 contrast. It does not replace interactive browser testing.
+
+## Editorial refinement (23 November)
+
+The latest release uses the existing licensed DM Sans throughout, rounded actions,
+arrow-free navigation, spacious work rows and optional one-time scroll reveals.
+All existing imagery and copy except the requested hero are preserved. Eight local
+AI marks identify the search landscape (sources/license in `public/logos/`).
+Northern Quick Chip Auto Glass is linked as user-supplied SEO/GEO work without
+ranking or revenue claims. Shopify certification is pending confirmation; current
+copy says Shopify development. See `docs/plans/website-editorial-refinement.md`
+from the repository root for current release evidence and verification limits.
