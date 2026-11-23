@@ -1,0 +1,13 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="32"
+  height="32"
+  viewBox="0 0 28 28"
+  fill="none"
+>
+  <path
+    d="M3 24V4h22M8 24V9h17M13 24V14h12"
+    stroke="#254de0"
+    stroke-width="2.4"
+  />
+</svg>

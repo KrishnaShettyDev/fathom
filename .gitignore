@@ -13,3 +13,6 @@ test-results/
 apps/web/next-env.d.ts
 supabase/.temp/
 supabase/.branches/
+
+apps/website/next-env.d.ts
+apps/website/out/

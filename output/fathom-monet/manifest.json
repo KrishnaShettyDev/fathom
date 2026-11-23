@@ -1,0 +1,92 @@
+[
+  {
+    "name": "hero-garden",
+    "width": 1672,
+    "height": 941,
+    "prompt": "Original Claude Monet-inspired French Impressionist oil painting, not a reproduction of an existing painting. Visible broken-color brushstrokes, painterly impasto and linen canvas, luminous plein-air light, reflections dissolving into color, dreamlike yet carefully composed. Palette of sage green, water-lily pink, warm ivory, periwinkle, cornflower blue and subtle ochre. Sophisticated museum-quality editorial artwork for Fathom, an independent commerce studio. No words, letters, logos, watermarks, UI, borders or frames. Wide landscape 16:9. A beautiful tiny open-front atelier at the far end of a lush water garden, seen across a lily pond and a simple curved footbridge. Glimpses of folded coral cloth in the distant window. Dominant sky-blue reflections and sage foliage, rich pink flowers in foreground. An invitation to cross from desire to discovery. Building small and off-center, expansive painterly water, not a photoreal render."
+  },
+  {
+    "name": "nav-waterlily",
+    "width": 1254,
+    "height": 1254,
+    "prompt": "Original Claude Monet-inspired French Impressionist oil painting, not a reproduction of an existing painting. Visible broken-color brushstrokes, painterly impasto and linen canvas, luminous plein-air light, reflections dissolving into color, dreamlike yet carefully composed. Palette of sage green, water-lily pink, warm ivory, periwinkle, cornflower blue and subtle ochre. Sophisticated museum-quality editorial artwork for Fathom, an independent commerce studio. No words, letters, logos, watermarks, UI, borders or frames. Square 1:1 close composition, a single ivory and pale coral water lily floating on deep olive-green and cornflower-blue pond reflections. Simple iconic silhouette legible at 40 pixels, thick expressive oil-paint strokes, warm pale highlights. No lettering."
+  },
+  {
+    "name": "work-fashion",
+    "width": 1536,
+    "height": 1024,
+    "prompt": "Original Claude Monet-inspired French Impressionist oil painting, not a reproduction of an existing painting. Visible broken-color brushstrokes, painterly impasto and linen canvas, luminous plein-air light, reflections dissolving into color, dreamlike yet carefully composed. Palette of sage green, water-lily pink, warm ivory, periwinkle, cornflower blue and subtle ochre. Sophisticated museum-quality editorial artwork for Fathom, an independent commerce studio. No words, letters, logos, watermarks, UI, borders or frames. Wide landscape 3:2. A sunlit French garden with two flowing cream and muted coral dresses hanging from a thin clothesline between willows, scattered flowers, moving air, distant soft ochre wall. Luscious foliage and lavender shadows, tactile fabric lightly suggested through oil strokes. Pure editorial fashion mood painting; no branded products and no people."
+  },
+  {
+    "name": "work-water",
+    "width": 1536,
+    "height": 1024,
+    "prompt": "Original Claude Monet-inspired French Impressionist oil painting, not a reproduction of an existing painting. Visible broken-color brushstrokes, painterly impasto and linen canvas, luminous plein-air light, reflections dissolving into color, dreamlike yet carefully composed. Palette of sage green, water-lily pink, warm ivory, periwinkle, cornflower blue and subtle ochre. Sophisticated museum-quality editorial artwork for Fathom, an independent commerce studio. No words, letters, logos, watermarks, UI, borders or frames. Wide landscape 3:2. A pale blue porcelain wash basin on a sunlit stone ledge beside a flowering garden, clear water catching dancing lily-pond reflections, a folded ivory towel and tiny unbranded white paper sachet. Quiet bath-time ritual expressed entirely through impressionistic paint. No real or invented brand packaging."
+  },
+  {
+    "name": "work-botanical",
+    "width": 1536,
+    "height": 1024,
+    "prompt": "Original Claude Monet-inspired French Impressionist oil painting, not a reproduction of an existing painting. Visible broken-color brushstrokes, painterly impasto and linen canvas, luminous plein-air light, reflections dissolving into color, dreamlike yet carefully composed. Palette of sage green, water-lily pink, warm ivory, periwinkle, cornflower blue and subtle ochre. Sophisticated museum-quality editorial artwork for Fathom, an independent commerce studio. No words, letters, logos, watermarks, UI, borders or frames. Wide landscape 3:2. An open blank guestbook on a weathered garden table among flowering chamomile, calendula, lavender and rich green leaves, a small plain unlabeled amber jar nearby. A thoughtful study of botanical care and people's stories. The pages have abstract paint marks but absolutely no lettering. Luminous warm garden light."
+  },
+  {
+    "name": "work-tailoring",
+    "width": 1536,
+    "height": 1024,
+    "prompt": "Original Claude Monet-inspired French Impressionist oil painting, not a reproduction of an existing painting. Visible broken-color brushstrokes, painterly impasto and linen canvas, luminous plein-air light, reflections dissolving into color, dreamlike yet carefully composed. Palette of sage green, water-lily pink, warm ivory, periwinkle, cornflower blue and subtle ochre. Sophisticated museum-quality editorial artwork for Fathom, an independent commerce studio. No words, letters, logos, watermarks, UI, borders or frames. Wide landscape 3:2. An unoccupied artisan workroom opening onto a sunny green garden, a deep indigo work jacket draped over a wooden chair, rolled ivory cloth on a cutting table, scissors softly suggested through broken brushwork, cobalt and ochre shadows. Quiet dignity of well-made workwear. No logos or people."
+  },
+  {
+    "name": "work-oslo",
+    "width": 1536,
+    "height": 1024,
+    "prompt": "Original Claude Monet-inspired French Impressionist oil painting, not a reproduction of an existing painting. Visible broken-color brushstrokes, painterly impasto and linen canvas, luminous plein-air light, reflections dissolving into color, dreamlike yet carefully composed. Palette of sage green, water-lily pink, warm ivory, periwinkle, cornflower blue and subtle ochre. Sophisticated museum-quality editorial artwork for Fathom, an independent commerce studio. No words, letters, logos, watermarks, UI, borders or frames. Wide landscape 3:2. A quiet Oslo street after rain, intimate blue-green boutique storefront with tall windows and a deep indigo awning, no signage or letters. Coral garments softly glimpsed in window, pale Nordic stucco, wet cobblestones painted with violet and ochre reflections, leafy birch in foreground. Painterly and atmospheric, not an actual identified shop."
+  },
+  {
+    "name": "work-family",
+    "width": 1536,
+    "height": 1024,
+    "prompt": "Original Claude Monet-inspired French Impressionist oil painting, not a reproduction of an existing painting. Visible broken-color brushstrokes, painterly impasto and linen canvas, luminous plein-air light, reflections dissolving into color, dreamlike yet carefully composed. Palette of sage green, water-lily pink, warm ivory, periwinkle, cornflower blue and subtle ochre. Sophisticated museum-quality editorial artwork for Fathom, an independent commerce studio. No words, letters, logos, watermarks, UI, borders or frames. Wide landscape 3:2. A garden picnic table with a small ceramic feeding bowl and spoon, soft folded pale pink and ivory linen, blue wildflowers, a wicker basket, sunlight through an apple tree. Gentle feeling of everyday family rituals, no people or branded products. Cloth and leaves dissolve into expressive thick brushstrokes."
+  },
+  {
+    "name": "service-storefront",
+    "width": 1122,
+    "height": 1402,
+    "prompt": "Original Claude Monet-inspired French Impressionist oil painting, not a reproduction of an existing painting. Visible broken-color brushstrokes, painterly impasto and linen canvas, luminous plein-air light, reflections dissolving into color, dreamlike yet carefully composed. Palette of sage green, water-lily pink, warm ivory, periwinkle, cornflower blue and subtle ochre. Sophisticated museum-quality editorial artwork for Fathom, an independent commerce studio. No words, letters, logos, watermarks, UI, borders or frames. Portrait 4:5. A tiny open-front shop on a Bangalore street just after monsoon rain, one carefully folded coral garment in the window, moss-green terrazzo, brushed aluminium suggested in paint, wet pavement and afternoon light. Straight-on composition. An awning extends beyond top edge. Impressionist oil painting, visibly painted rather than miniature photography. Subject middle two-thirds for card crop."
+  },
+  {
+    "name": "service-conversion",
+    "width": 1122,
+    "height": 1402,
+    "prompt": "Original Claude Monet-inspired French Impressionist oil painting, not a reproduction of an existing painting. Visible broken-color brushstrokes, painterly impasto and linen canvas, luminous plein-air light, reflections dissolving into color, dreamlike yet carefully composed. Palette of sage green, water-lily pink, warm ivory, periwinkle, cornflower blue and subtle ochre. Sophisticated museum-quality editorial artwork for Fathom, an independent commerce studio. No words, letters, logos, watermarks, UI, borders or frames. Portrait 4:5. A quiet fitting room opening toward a sunlit garden. Folded ivory-paper walls, a rust-red curtain half open, a pale timber stool holding two versions of the same simple shoe in different sizes, one slid forward to suggest a choice. Close tactile composition, no face, center subject, richly impressionistic painted material surfaces. Warm pale cream and coral, moss-green glimpses beyond."
+  },
+  {
+    "name": "service-search",
+    "width": 1122,
+    "height": 1402,
+    "prompt": "Original Claude Monet-inspired French Impressionist oil painting, not a reproduction of an existing painting. Visible broken-color brushstrokes, painterly impasto and linen canvas, luminous plein-air light, reflections dissolving into color, dreamlike yet carefully composed. Palette of sage green, water-lily pink, warm ivory, periwinkle, cornflower blue and subtle ochre. Sophisticated museum-quality editorial artwork for Fathom, an independent commerce studio. No words, letters, logos, watermarks, UI, borders or frames. Portrait 4:5. A hand pulls a single blank ochre index card from a deep-green wooden library drawer in a garden reading room. Rows of pale blank cards recede toward lavender shadows. Late sunshine illuminates the one card being found. Hand naturally painted, no face, no letters. Impressionist oil impasto, worn wood and pale golden light, center subject."
+  },
+  {
+    "name": "studio-veranda",
+    "width": 1536,
+    "height": 1024,
+    "prompt": "Original Claude Monet-inspired French Impressionist oil painting, not a reproduction of an existing painting. Visible broken-color brushstrokes, painterly impasto and linen canvas, luminous plein-air light, reflections dissolving into color, dreamlike yet carefully composed. Palette of sage green, water-lily pink, warm ivory, periwinkle, cornflower blue and subtle ochre. Sophisticated museum-quality editorial artwork for Fathom, an independent commerce studio. No words, letters, logos, watermarks, UI, borders or frames. Wide landscape 3:2. An imaginative Bangalore creative studio veranda with tall open green shutters, large tropical leaves, bougainvillea spilling over an old cream wall, two empty cane chairs around a working table, monsoon sunlight filtering in. A distant city hinted beyond trees. Quiet human-scale creative space, not a real identified office, no people."
+  },
+  {
+    "name": "studio-desk",
+    "width": 1122,
+    "height": 1402,
+    "prompt": "Original Claude Monet-inspired French Impressionist oil painting, not a reproduction of an existing painting. Visible broken-color brushstrokes, painterly impasto and linen canvas, luminous plein-air light, reflections dissolving into color, dreamlike yet carefully composed. Palette of sage green, water-lily pink, warm ivory, periwinkle, cornflower blue and subtle ochre. Sophisticated museum-quality editorial artwork for Fathom, an independent commerce studio. No words, letters, logos, watermarks, UI, borders or frames. Portrait 4:5. Close still life on an old painter's worktable by an open green window: blank ivory paper sheets, unmarked coral and blue fabric swatches, a pencil, a ceramic water glass with one stem of pale flowers, dappled sun and garden reflections. Suggest the thoughtful hands-on work of a creative commerce studio. No lettering or screens."
+  },
+  {
+    "name": "geo-discovery",
+    "width": 1672,
+    "height": 941,
+    "prompt": "Original Claude Monet-inspired French Impressionist oil painting, not a reproduction of an existing painting. Visible broken-color brushstrokes, painterly impasto and linen canvas, luminous plein-air light, reflections dissolving into color, dreamlike yet carefully composed. Palette of sage green, water-lily pink, warm ivory, periwinkle, cornflower blue and subtle ochre. Sophisticated museum-quality editorial artwork for Fathom, an independent commerce studio. No words, letters, logos, watermarks, UI, borders or frames. Wide landscape 16:9. A luminous winding river branches through a lush impressionist garden, seen from a gently elevated viewpoint. Several soft paths and reflections converge toward one small glowing ochre pavilion in the distance. A poetic metaphor for being found through many questions and sources. Water lilies, blue-violet water, pale pink morning sky. Organic and painterly, absolutely no digital diagrams, arrows, text or interface."
+  },
+  {
+    "name": "contact-doorway",
+    "width": 1672,
+    "height": 941,
+    "prompt": "Original Claude Monet-inspired French Impressionist oil painting, not a reproduction of an existing painting. Visible broken-color brushstrokes, painterly impasto and linen canvas, luminous plein-air light, reflections dissolving into color, dreamlike yet carefully composed. Palette of sage green, water-lily pink, warm ivory, periwinkle, cornflower blue and subtle ochre. Sophisticated museum-quality editorial artwork for Fathom, an independent commerce studio. No words, letters, logos, watermarks, UI, borders or frames. Wide landscape 16:9. An inviting open moss-green door in a pale sunlit garden wall, beyond it a warmly lit small studio table with two empty chairs. Climbing roses and wisteria spill over the archway, a winding stone path leads the eye inside. Evening coral-gold light with blue-lavender shadows. Hospitable, quietly confident, a visual invitation to begin a conversation. No people or text."
+  }
+]
