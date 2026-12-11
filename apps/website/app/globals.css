@@ -425,8 +425,58 @@ img {
 .service-jumps {
   display: none;
 }
-.geo-section {
+.geo-section,
+.marketing-section {
   border-top: 1px solid var(--line);
+}
+.offer-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+}
+.offer-grid-two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-bottom: 20px;
+}
+.offer {
+  min-width: 0;
+  padding-top: 26px;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 28px;
+}
+.offer > .eyebrow {
+  color: var(--muted);
+}
+.offer > picture {
+  margin-bottom: 24px;
+}
+.offer > picture img {
+  aspect-ratio: 3/2;
+  object-fit: cover;
+}
+.offer h3 {
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  line-height: 1.2;
+  margin-block: 14px 16px;
+}
+.offer > p:not(.eyebrow) {
+  color: var(--muted);
+  max-width: 440px;
+}
+.offer ul {
+  list-style: none;
+  padding: 0;
+  margin: 24px 0 0;
+  font-size: 0.9375rem;
+}
+.offer li {
+  padding-block: 11px;
+  border-bottom: 1px solid var(--line);
+}
+.offer-note {
+  margin-top: 36px;
+  color: var(--muted);
+  font-size: 0.875rem;
 }
 .search-platforms {
   margin-block: 32px 52px;
@@ -580,6 +630,12 @@ img {
 .invitation .small {
   font-size: 0.8125rem;
   margin-top: 16px;
+}
+.invitation .contact-email {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  font-size: 0.9375rem;
 }
 .footer {
   border-top: 1px solid var(--line);
@@ -845,6 +901,11 @@ img {
   .service-track {
     grid-template-columns: 1fr;
     gap: 48px;
+  }
+  .offer-grid,
+  .offer-grid-two {
+    grid-template-columns: 1fr;
+    gap: 40px;
   }
   .service-card picture img {
     aspect-ratio: 4/3;

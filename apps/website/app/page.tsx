@@ -5,7 +5,15 @@ import { EditorialImage } from "../components/editorial-image";
 import { Artwork } from "../components/artwork";
 import { SiteHeader } from "../components/site-header";
 import { SiteFooter } from "../components/site-footer";
-import { bookingUrl, projects, services, siteUrl } from "../lib/content";
+import {
+  bookingUrl,
+  contactEmail,
+  marketingChannels,
+  projects,
+  searchPillars,
+  services,
+  siteUrl,
+} from "../lib/content";
 
 export default function Home() {
   const organization = {
@@ -15,7 +23,7 @@ export default function Home() {
     url: siteUrl,
     logo: `${siteUrl}/icon.svg`,
     description:
-      "Independent creative commerce studio in Bangalore, India. Storefront design, Shopify development, conversion optimisation and generative search.",
+      "Independent creative commerce studio in Bangalore, India. Storefront design, Shopify development, conversion optimisation, UGC content, Meta and Google Ads, SEO and generative search.",
     address: {
       "@type": "PostalAddress",
       addressLocality: "Bangalore",
@@ -224,13 +232,76 @@ export default function Home() {
           </div>
         </section>
         <section
+          className="marketing-section wrap section-space"
+          id="marketing"
+          aria-labelledby="marketing-title"
+        >
+          <div className="section-heading">
+            <h2 id="marketing-title">
+              Content and ads that bring shoppers in.
+            </h2>
+            <p>
+              A better store converts more of the people who arrive. UGC, Meta
+              Ads and Google Ads bring more of the right people to it.
+            </p>
+          </div>
+          <div className="offer-grid">
+            {marketingChannels.map((channel) => (
+              <article
+                data-reveal
+                className="offer"
+                id={channel.id}
+                key={channel.id}
+              >
+                {channel.artwork ? (
+                  <Artwork
+                    name={channel.artwork}
+                    alt={channel.artworkAlt ?? "Conceptual editorial artwork"}
+                    sizes="(max-width:700px) 90vw, 31vw"
+                  />
+                ) : null}
+                <p className="eyebrow">{channel.tagline}</p>
+                <h3>{channel.name}</h3>
+                <p>{channel.copy}</p>
+                <ul>
+                  {channel.includes.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+          <p className="offer-note">
+            Ad spend is paid directly to Meta or Google and agreed separately
+            from our fee. We don’t promise ROAS, CPA or rankings.
+          </p>
+        </section>
+        <section
           className="geo-section wrap section-space"
           id="geo"
           aria-labelledby="geo-title"
         >
           <div className="section-heading">
             <h2 id="geo-title">A new way to be found.</h2>
-            <p>Generative search & paid AI media</p>
+            <p>SEO, generative search & paid AI media</p>
+          </div>
+          <div className="offer-grid offer-grid-two">
+            {searchPillars.map((pillar) => (
+              <article
+                data-reveal
+                className="offer"
+                id={pillar.id}
+                key={pillar.id}
+              >
+                <h3>{pillar.name}</h3>
+                <p>{pillar.copy}</p>
+                <ul>
+                  {pillar.includes.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </article>
+            ))}
           </div>
           <SearchPlatforms />
           <div className="geo-composition" data-reveal>
@@ -247,8 +318,8 @@ export default function Home() {
                 the answer.
               </h3>
               <p>
-                We look at how shoppers discover your brand through AI, then
-                make the information behind those answers clearer.
+                We look at how shoppers discover your brand through search and
+                AI, then make the information behind those answers clearer.
               </p>
               <Link href="/ai-media/" className="text-link">
                 Explore GEO & AI media
@@ -340,6 +411,12 @@ export default function Home() {
             </a>
             <p className="small">
               30-minute discovery call. Scope and quote before work begins.
+            </p>
+            <p className="contact-email">
+              Prefer email? Write to{" "}
+              <a className="text-link" href={`mailto:${contactEmail}`}>
+                {contactEmail}
+              </a>
             </p>
           </div>
         </section>

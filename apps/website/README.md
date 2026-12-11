@@ -17,7 +17,8 @@ The `out` directory is a static artifact suitable for the existing Vercel static
 hosting setup. No deployment or account configuration was changed. Do not deploy
 the Marketing OS application's output as this website.
 
-The homepage preserves the real Calendly destination. There was no local enquiry
+Booking links go to Cal.com (cal.com/fathom-0k6zpk/30min); the contact
+section and footer show fathom040@gmail.com. There was no local enquiry
 form to migrate. `/ai-media/` retains the organic baseline and paid-media offer;
 `/#paid-media` remains a working secondary-service anchor. No email or social
 links were invented. All portfolio descriptions come from the supplied brief,

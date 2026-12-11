@@ -15,8 +15,9 @@ export function SiteHeader() {
       <nav aria-label="Main navigation">
         <Link href="/#work">Work</Link>
         <Link href="/#services">Services</Link>
+        <Link href="/#marketing">Marketing</Link>
+        <Link href="/#geo">SEO & GEO</Link>
         <Link href="/#studio">Studio</Link>
-        <Link href="/#geo">GEO</Link>
         <a className="nav-contact" href={bookingUrl}>
           Let’s talk
         </a>

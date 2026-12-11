@@ -44,11 +44,14 @@ for page in (home,media):
     assert 'Shopify certified' not in visible_text, 'Unverified credential must not be published'
     assert page.h1==1, 'Exactly one main heading per page'
     assert not page.forms, 'Do not ship a nonfunctional enquiry form'
-    assert 'https://calendly.com/fathom040/30min' in page.links, 'Preserve working booking destination'
+    assert 'https://cal.com/fathom-0k6zpk/30min' in page.links, 'Preserve working booking destination'
+    assert 'mailto:fathom040@gmail.com' in page.links, 'Studio email missing'
+    assert not any('calendly.com' in link for link in page.links), 'Booking must use Cal.com'
     for link in page.links:
         assert link and link!='#', 'Empty navigation target'
         parsed=urlparse(link)
-        if parsed.scheme:assert parsed.scheme=='https', 'Unexpected external protocol'
+        if parsed.scheme=='mailto':assert link=='mailto:fathom040@gmail.com', f'Unexpected email: {link}'
+        elif parsed.scheme:assert parsed.scheme=='https', 'Unexpected external protocol'
         else:
             target=home if parsed.path in ('','/') else media if parsed.path=='/ai-media/' else None
             assert target is not None, f'Unknown internal route: {link}'
@@ -68,7 +71,7 @@ assert hero.get('fetchpriority')=='high' and hero.get('loading')=='eager', 'Prio
 assert all(i.get('loading')=='lazy' for i in home.images if i is not hero), 'Lazy-load remaining imagery'
 assert home.schemas[0]['address']['addressLocality']=='Bangalore'
 artworks=json.loads((root.parent/'lib/artwork-dimensions.json').read_text())
-assert len(artworks)==13, 'Deliver the full set of 13 replacement artworks'
+assert len(artworks)==14, 'Deliver the 13 sculptural artworks plus the UGC marketing study'
 for name in artworks:
     assert any(f'studio-{name}-' in i['src'] for i in home.images), f'Artwork not integrated: {name}'
 assert not any('monet-' in i['src'] for page in (home,media) for i in page.images), 'Do not restore rejected imagery'
@@ -85,4 +88,12 @@ for foreground,background in [('60635d','f7f5f0'),('60634c','f7f5f0'),('60635d',
     ratio=(b+.05)/(a+.05)
     assert ratio>=4.5, f'Contrast fails: {ratio}'
     print(f'Contrast #{foreground}/#{background}: {ratio:.2f}:1')
-print('PASS: approved homepage hero, 13 integrated sculptural artworks, 7 stores, booking on both pages, internal anchors, semantics, image loading/assets, organization metadata, AI logos, SEO/GEO reference, arrow-free content, and text contrast.')
+home_text=' '.join(' '.join(home.text).split())
+for anchor in ('marketing','ugc','meta-ads','google-ads','geo','seo','generative-search','paid-media'):
+    assert anchor in home.ids, f'Missing section anchor: {anchor}'
+for phrase in ('UGC content','Meta Ads','Google Ads','SEO & GEO','Technical audit'):
+    assert phrase in home_text, f'Missing marketing/search copy: {phrase}'
+assert '/#marketing' in home.links and '/#geo' in home.links, 'Navigation must reach Marketing and SEO & GEO'
+for claim in ('guaranteed ROAS','guaranteed rankings','Meta Partner','Google Partner','Premier Partner'):
+    assert claim.lower() not in home_text.lower(), f'Unverified claim published: {claim}'
+print('PASS: approved homepage hero, 14 integrated artworks, 7 stores, Cal.com booking and studio email on both pages, internal anchors, semantics, image loading/assets, organization metadata, AI logos, SEO/GEO reference, marketing and SEO offers, arrow-free content, and text contrast.')

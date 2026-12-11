@@ -1,8 +1,11 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { bookingUrl, projects } from "./content";
+import { bookingUrl, contactEmail, projects } from "./content";
 test("booking preserves the deployed external flow without fabricated submission endpoints", () => {
-  assert.equal(bookingUrl, "https://calendly.com/fathom040/30min");
+  assert.equal(bookingUrl, "https://cal.com/fathom-0k6zpk/30min");
+});
+test("contact email is the studio inbox supplied by the owner", () => {
+  assert.equal(contactEmail, "fathom040@gmail.com");
 });
 test("portfolio distinguishes the studio venture and keeps all supplied live destinations", () => {
   assert.equal(projects.length, 7);

@@ -11,7 +11,8 @@ interface Project {
   artwork?: ArtworkName;
   artworkAlt?: string;
 }
-export const bookingUrl = "https://calendly.com/fathom040/30min";
+export const bookingUrl = "https://cal.com/fathom-0k6zpk/30min";
+export const contactEmail = "fathom040@gmail.com";
 export const siteUrl = "https://fathom-lac.vercel.app";
 export const projects: Project[] = [
   {
@@ -107,10 +108,90 @@ export const services: {
     alt: "Two ivory shoes on a timber stool beside a rust curtain, with one shoe moved forward to suggest a choice.",
   },
   {
-    id: "generative-search",
+    id: "seo-geo",
     artwork: "service-search",
-    name: "Generative search",
-    copy: "We look at the questions shoppers ask AI tools, check how your brand appears and improve the product information those answers draw on.",
+    name: "SEO & GEO",
+    copy: "We make your store easier to find on Google and in AI answers: clean technical foundations, clearer product information and the questions shoppers actually ask.",
     alt: "A brass magnifying lens with a cobalt handle singles out one ochre card in a grid of blank cream cards.",
+  },
+];
+
+export const marketingChannels: {
+  id: string;
+  name: string;
+  tagline: string;
+  copy: string;
+  includes: string[];
+  artwork?: ArtworkName;
+  artworkAlt?: string;
+}[] = [
+  {
+    id: "ugc",
+    artwork: "marketing-ugc",
+    artworkAlt:
+      "Conceptual creator-content study: a plaster hand holds an amber serum bottle up inside a brass ring light, beside a blank ivory phone-shaped slab on a stand.",
+    name: "UGC content",
+    tagline: "Real people, real products",
+    copy: "Creator-style videos and photos that show your product in someone’s hands. Made for ads, product pages and social.",
+    includes: [
+      "Creator briefs and hooks",
+      "Unboxing, demo and review formats",
+      "Cut-downs for Reels, Stories and Shorts",
+      "Usage rights agreed in writing",
+    ],
+  },
+  {
+    id: "meta-ads",
+    name: "Meta Ads",
+    tagline: "Facebook and Instagram",
+    copy: "Campaigns built around your catalogue and creative, so new shoppers see your products in the feed and returning visitors come back.",
+    includes: [
+      "Pixel, Conversions API and catalogue checks",
+      "Prospecting and retargeting structure",
+      "Creative testing with UGC and product shots",
+      "Plain reporting on spend and sales",
+    ],
+  },
+  {
+    id: "google-ads",
+    name: "Google Ads",
+    tagline: "Search, Shopping and Performance Max",
+    copy: "Show up when people search for what you sell. We connect your product feed, campaigns and landing pages.",
+    includes: [
+      "Merchant Center feed and product data",
+      "Shopping and Performance Max setup",
+      "Search campaigns for high-intent queries",
+      "Conversion tracking you can verify",
+    ],
+  },
+];
+
+export const searchPillars: {
+  id: string;
+  name: string;
+  copy: string;
+  includes: string[];
+}[] = [
+  {
+    id: "seo",
+    name: "SEO",
+    copy: "Rank for the searches that lead to a purchase. We fix what stops Google from understanding your store, then improve the pages that matter.",
+    includes: [
+      "Technical audit: crawling, indexing and site speed",
+      "Collection and product page content",
+      "Structured data for products and reviews",
+      "Internal linking and site structure",
+    ],
+  },
+  {
+    id: "generative-search",
+    name: "GEO",
+    copy: "Be part of the answer when shoppers ask ChatGPT, Gemini or Perplexity. We check how your brand appears and improve the information those answers draw on.",
+    includes: [
+      "A fixed set of real shopper questions",
+      "Your brand against agreed competitors",
+      "Sources behind each answer, dated",
+      "A prioritised list of content fixes",
+    ],
   },
 ];

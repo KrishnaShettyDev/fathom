@@ -4,9 +4,9 @@ import "lenis/dist/lenis.css";
 import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "Fathom — Ecommerce Design & Optimisation Studio, Bangalore",
+  title: "Fathom — Shopify, Marketing & SEO Studio, Bangalore",
   description:
-    "We help brands grow revenue by designing better Shopify stores, making them easier to buy from, and helping shoppers find them through AI search.",
+    "We help brands grow revenue with better Shopify stores, UGC content, Meta and Google Ads, and SEO & GEO that help shoppers find them on Google and in AI answers.",
   alternates: { canonical: "/" },
   openGraph: {
     title: "Fathom — Creative commerce studio",

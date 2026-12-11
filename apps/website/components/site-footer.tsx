@@ -1,13 +1,16 @@
 import Link from "next/link";
 import { Wordmark } from "./wordmark";
 import { MotionControls } from "./motion-controls";
-import { bookingUrl } from "../lib/content";
+import { bookingUrl, contactEmail } from "../lib/content";
 export function SiteFooter() {
   return (
     <footer className="wrap footer">
       <div className="footer-intro">
         <p className="eyebrow">Good things start with a conversation.</p>
-        <p>Bangalore, India · Working with brands everywhere.</p>
+        <p>
+          Bangalore, India · Working with brands everywhere ·{" "}
+          <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
+        </p>
       </div>
       <a className="closing-link" href={bookingUrl}>
         Let’s look at

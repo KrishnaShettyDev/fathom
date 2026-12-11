@@ -50,5 +50,9 @@
   "contact-doorway": {
     "width": 1536,
     "height": 1024
+  },
+  "marketing-ugc": {
+    "width": 1280,
+    "height": 720
   }
 }
