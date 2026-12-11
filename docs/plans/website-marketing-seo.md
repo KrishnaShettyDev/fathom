@@ -1,6 +1,6 @@
 # Website marketing and SEO services
 
-Status: locally verified; not deployed
+Status: released
 
 ## Outcome and scope
 
@@ -50,3 +50,13 @@ security advisory notice. Rerunning succeeds, and the upgrade is out of scope.
   images, and the plain booking link covers booking.
 - Verifier: 14 artworks, Cal.com on both pages, no Calendly links, and only the
   studio mailto is allowed. Passed lint, typecheck, test (20), build and verify.
+
+## Release (11 December 2026)
+
+Production deployment `dpl_nxVrRuGMjAwAwh6VzjpQRRcU6a6C` is READY at
+https://fathom-lac.vercel.app (Vercel project `fathom`). The live homepage, the
+AI-media page and the UGC image match the verified export byte for byte. Live
+HTML has Cal.com booking, the studio mailto, `#marketing` and no Calendly links.
+`vercel link` wrote a CLI token file into `out/`. It was deleted, and the public
+path returns 404.
+Rollback target: `dpl_F5ngRqHwQPDwBJynC1nkXfxLTZR1`.
