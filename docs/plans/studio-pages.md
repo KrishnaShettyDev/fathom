@@ -72,3 +72,25 @@ again in the same generated source directory succeeded. The advisory remains.
 `node /private/tmp/pixel-check.cjs` passed on localhost at 1440 and 390 pixels
 for both logo links, two sampled cycles, the icon response, reduced motion and
 horizontal overflow. Inspected screenshots and ran `git diff --check`. No deployment.
+
+## STUDIO-16 — wordmark and hero motion
+
+Extend the header and footer pixel loop through all six letters. Reveal the
+homepage headline and supporting sentence once in reading order. Keep copy,
+links, fonts and layout intact. Scope is the shared studio CSS and home page
+only, with no Phase One, data, favicon or deployment changes.
+
+1. Follow the existing SVG order and footer visibility trigger.
+2. Stagger the hero lines and paragraph using CSS. Show complete text without
+   animation under reduced motion and prevent clipping at small widths.
+3. Test both loops, hero timing, text, reduced motion and overflow in Chrome.
+   Run npm run check, the landing build and git diff --check.
+
+`node /private/tmp/word-check.cjs` verified two sampled letter cycles in both
+links, entrance order, copy, overflow and reduced motion at 320, 390, 820 and
+1440 px. Kept the same line boxes with motion disabled after the first check
+showed a height difference. The Next.js advisory interrupted
+`FATHOM_SITE_URL=https://fathom-lac.vercel.app npm run build:landing`.
+`FATHOM_SITE_URL=https://fathom-lac.vercel.app/ node node_modules/next/dist/bin/next build --webpack`
+passed inside the generated source directory. The advisory remains unresolved.
+Locally verified. `npm run check` passed on retry with 46 tests. `git diff --check` passed.

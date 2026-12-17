@@ -74,9 +74,11 @@ export default function Home() {
             Serving brands and businesses across the globe
           </span>
           <h1>
-            Forward-deployed
+            <span>Forward-deployed</span>
             <br />
-            AI marketing <em>studio.</em>
+            <span>
+              AI marketing <em>studio.</em>
+            </span>
           </h1>
           <p>
             We help you grow revenue and save time by building autonomous
