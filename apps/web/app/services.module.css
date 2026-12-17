@@ -833,9 +833,43 @@
     animation: assemble 0.46s cubic-bezier(0.16, 0.85, 0.3, 1)
       calc(var(--order) * 59ms) backwards;
   }
-  .signature[data-entered] path:nth-child(n + 4),
-  .logo path:nth-child(n + 4) {
+  .signature[data-entered] svg > path,
+  .logo svg > path {
     animation-name: typeset;
+  }
+  :is(.logo, .signature[data-entered]) [data-cut],
+  :is(.logo, .signature[data-entered]) [data-pixels] {
+    animation: pixelSwap 4.8s steps(1) 1.2s infinite;
+  }
+  :is(.logo, .signature[data-entered]) [data-pixels] {
+    --rest: 0;
+    --wave: 1;
+  }
+  :is(.logo, .signature[data-entered]) [data-pixels] rect {
+    animation: pixelWave 4.8s steps(1) calc(1.2s + var(--order) * 42ms) infinite;
+  }
+  @keyframes pixelSwap {
+    0%,
+    36%,
+    100% {
+      opacity: var(--rest, 1);
+    }
+    4% {
+      opacity: var(--wave, 0);
+    }
+  }
+  @keyframes pixelWave {
+    4%,
+    22% {
+      transform: translateX(0);
+    }
+    10% {
+      transform: translateX(1px);
+      fill: #f36b39;
+    }
+    16% {
+      transform: translateX(-1px);
+    }
   }
   @keyframes assemble {
     from {
@@ -860,10 +894,12 @@
       transform: translateY(0);
     }
   }
-  :is(.logo, .signature):is(:hover, :focus-visible) path:nth-child(-n + 3) {
+  :is(.logo, .signature):is(:hover, :focus-visible) [data-cut] path {
     translate: 8% -10%;
   }
-  :is(.logo, .signature):is(:hover, :focus-visible) path:nth-child(2) {
+  :is(.logo, .signature):is(:hover, :focus-visible)
+    [data-cut]
+    path:nth-child(2) {
     translate: -12% 0;
   }
   @supports (animation-timeline: view()) {

@@ -1,5 +1,20 @@
 import type { CSSProperties } from "react";
 const cuts = ["M5 12 12 5H33L26 12Z", "M5 21V14H26L19 21Z", "M5 23H15L5 33Z"];
+// Horizontal runs on the favicon's 12 × 12 inner grid.
+const pixelRows = [
+  [2, 10],
+  [1, 10],
+  [0, 10],
+  [0, 0],
+  [0, 9],
+  [0, 8],
+  [0, 7],
+  [0, 0],
+  [0, 4],
+  [0, 3],
+  [0, 2],
+  [0, 1],
+] as const;
 const letters = [
   "M40 6H56V10H45V16H55V20H45V30H40Z",
   "M56 21C56 15 60 12 64 12Q68 12 70 15V12.5H74.5V30H70V27.5Q68 30.5 64 30.5C60 30.5 56 27 56 21ZM60.6 21.2C60.6 28.4 70 28.4 70 21.2C70 14 60.6 14 60.6 21.2Z",
@@ -34,8 +49,33 @@ export function Wordmark() {
       fill="currentColor"
       fillRule="evenodd"
     >
-      {[...cuts, ...letters].map((d, index) => (
-        <path key={d} d={d} style={timing(index)} />
+      <g data-cut="">
+        {cuts.map((d, index) => (
+          <path key={d} d={d} style={timing(index)} />
+        ))}
+      </g>
+      <g
+        data-pixels=""
+        opacity="0"
+        transform="translate(5 5) scale(2.333333)"
+        shapeRendering="crispEdges"
+      >
+        {pixelRows.map(
+          ([x, width], y) =>
+            width > 0 && (
+              <rect
+                key={y}
+                x={x}
+                y={y}
+                width={width}
+                height="1"
+                style={timing(y)}
+              />
+            ),
+        )}
+      </g>
+      {letters.map((d, index) => (
+        <path key={d} d={d} style={timing(index + cuts.length)} />
       ))}
     </svg>
   );

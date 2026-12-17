@@ -52,3 +52,23 @@ Owner request. Add the supplied London project to All and Web using the project'
 2. Repeat npm run check, landing export, Chromium filter and layout checks, and git diff --check.
 
 Locally verified. `node /private/tmp/fathom-studio-test.cjs` passed at 320, 390, 820 and 1440 px with 10 All, 8 Web and 2 Apps entries and a working team link. Reviewed desktop and mobile screenshots. `FATHOM_SITE_URL=https://fathom-lac.vercel.app npm run build:landing` passed and the export included the new URL, art and introduction. `npm run check` passed with 26 tests on retry after the existing Next advisory. `git diff --check` passed. No deployment.
+
+## STUDIO-15 — pixel mark and favicon
+
+Locally verified. The studio request covers the shared tab icon and the header and
+footer Wordmark in apps/web. Keep the lettering, printed assets, accessible
+home links and workspace logic unchanged. No Phase One data or API changes.
+
+1. Match a high-contrast 16px favicon to a stepped F using the existing SVG.
+2. Loop a pixel wave through the symbol only. Preserve the original mark
+   without motion or CSS and avoid clipping or moving the navigation.
+3. Check two cycles, keyboard links, reduced motion and icon loading at desktop
+   and mobile widths. Run npm run check, the landing export and git diff --check.
+
+`npm run check` passed on retry with 46 tests. The existing Next.js advisory
+interrupted both `FATHOM_SITE_URL=https://fathom-lac.vercel.app npm run build:landing`
+attempts. Running `FATHOM_SITE_URL=https://fathom-lac.vercel.app/ node node_modules/next/dist/bin/next build --webpack`
+again in the same generated source directory succeeded. The advisory remains.
+`node /private/tmp/pixel-check.cjs` passed on localhost at 1440 and 390 pixels
+for both logo links, two sampled cycles, the icon response, reduced motion and
+horizontal overflow. Inspected screenshots and ran `git diff --check`. No deployment.
