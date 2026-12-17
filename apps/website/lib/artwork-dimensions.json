@@ -1,0 +1,58 @@
+{
+  "work-fashion": {
+    "width": 1774,
+    "height": 887
+  },
+  "work-water": {
+    "width": 1536,
+    "height": 1024
+  },
+  "work-botanical": {
+    "width": 1536,
+    "height": 1024
+  },
+  "work-tailoring": {
+    "width": 1536,
+    "height": 1024
+  },
+  "work-oslo": {
+    "width": 1536,
+    "height": 1024
+  },
+  "work-family": {
+    "width": 1536,
+    "height": 1024
+  },
+  "service-storefront": {
+    "width": 1122,
+    "height": 1402
+  },
+  "service-conversion": {
+    "width": 1122,
+    "height": 1402
+  },
+  "service-search": {
+    "width": 1122,
+    "height": 1402
+  },
+  "studio-veranda": {
+    "width": 1536,
+    "height": 1024
+  },
+  "studio-desk": {
+    "width": 1122,
+    "height": 1402
+  },
+  "geo-discovery": {
+    "width": 1672,
+    "height": 941
+  },
+  "contact-doorway": {
+    "width": 1536,
+    "height": 1024
+  },
+  "marketing-ugc": {
+    "width": 1280,
+    "height": 720
+  }
+}

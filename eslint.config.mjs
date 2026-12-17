@@ -5,7 +5,7 @@ import nextTypescript from "eslint-config-next/typescript";
 export default defineConfig([
   ...nextVitals,
   ...nextTypescript,
-  { settings: { next: { rootDir: "apps/web/" } } },
+  { settings: { next: { rootDir: ["apps/web/", "apps/website/"] } } },
   {
     files: ["**/*.ts", "**/*.tsx"],
     rules: {
@@ -17,6 +17,7 @@ export default defineConfig([
   globalIgnores([
     "**/.next/**",
     "**/dist/**",
+    "**/out/**",
     "**/next-env.d.ts",
     ".landing-export/**",
   ]),

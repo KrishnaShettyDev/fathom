@@ -34,7 +34,9 @@
     "test:migrations": "node scripts/test-migrations.mjs",
     "test:http": "node scripts/test-http.mjs",
     "pretest:http": "node scripts/local-test-preflight.mjs && npm run build --workspace=@fathom/connectors && npm run build --workspace=@marketing-os/web",
-    "supabase:check": "node scripts/verify-supabase.mjs"
+    "supabase:check": "node scripts/verify-supabase.mjs",
+    "dev:website": "npm run dev --workspace=@fathom/website",
+    "build:website": "npm run build --workspace=@fathom/website"
   },
   "devDependencies": {
     "@types/node": "24.19.2",
