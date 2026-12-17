@@ -20,7 +20,7 @@ export function WorkspaceShell({
   email: string;
 }) {
   const pathname = usePathname();
-  const active = pathname === "/" ? "overview" : pathname.slice(1);
+  const active = pathname.slice(1);
   const label =
     sections.find((section) => section.id === active)?.label ?? "Workspace";
 
@@ -93,7 +93,7 @@ export function WorkspaceShell({
             <Icon name="close" />
           </button>
           <Link
-            href="/"
+            href="/overview"
             className="wordmark"
             aria-label="Fathom overview"
             onClick={() => setMobileOpen(false)}
@@ -119,7 +119,7 @@ export function WorkspaceShell({
                   <div className="nav-divider" />
                 ) : null}
                 <Link
-                  href={section.id === "overview" ? "/" : `/${section.id}`}
+                  href={`/${section.id}`}
                   className={`nav-item ${active === section.id ? "active" : ""}`}
                   aria-current={active === section.id ? "page" : undefined}
                   onClick={() => setMobileOpen(false)}
@@ -252,7 +252,7 @@ export function WorkspaceShell({
               .map((section) => (
                 <Link
                   key={section.id}
-                  href={section.id === "overview" ? "/" : `/${section.id}`}
+                  href={`/${section.id}`}
                   onClick={() => {
                     setSearchOpen(false);
                     setSearch("");

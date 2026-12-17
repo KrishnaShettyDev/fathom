@@ -29,9 +29,15 @@ Do not run `supabase db reset` against useful local data; it is destructive.
 ```sh
 npm run db:test     # Transactional pgTAP checks against real Postgres/RLS
 npm run test:auth   # Local OTP, cookies, empty account, replay and sign-out
+npm run test:http   # Production HTTP workflows with real local sessions and RLS
 npm run db:types    # Regenerate from migrated schema, only on successful output
 npm run check      # Formatting, lint, types, web/worker tests and builds
 ```
+
+`test:http` first checks the pinned Node version, installed CLI, Docker daemon
+and running local Supabase before building. Missing prerequisites fail with setup
+instructions. Captured prerequisite command output is withheld because Supabase
+status can contain credentials. This check does not start or install services.
 
 Database tests create test-only principals inside a rolled-back transaction.
 The auth test allows only loopback Supabase, creates one temporary test principal,
@@ -73,3 +79,12 @@ References:
 - https://supabase.com/docs/guides/auth/server-side/creating-a-client
 - https://supabase.com/docs/guides/auth/auth-email-passwordless
 - https://supabase.com/docs/guides/local-development/cli-workflows
+
+## Marketing search metadata
+
+Set `FATHOM_SITE_URL` to the actual public HTTPS origin before the deployment build
+(for example, the origin without a path, query or credentials). The homepage uses
+it for canonical/social image URLs and the one-page sitemap. Leave it empty for
+local previews; no localhost or guessed production canonical is emitted. Invalid
+origins fail the build with a safe configuration error. Client pages retain
+noindex metadata and are excluded from the sitemap; robots is not access control.

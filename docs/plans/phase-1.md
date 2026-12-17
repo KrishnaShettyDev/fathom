@@ -119,7 +119,8 @@ This is more than a final credentials/configuration task:
 3. Browser/accessibility tests and broader HTTP coverage of remaining workflows.
    Authenticated report pages/downloads, owner exports, RPC denial, current-session
    revocation and service outages now have real HTTP integration coverage.
-   Browser access was denied; no workaround or browser result is claimed.
+   Browser setup smoke now passes on desktop/mobile after explicit authorization;
+   authenticated browser workflows remain blocked by missing Supabase configuration.
 4. Authorized live Shopify/GSC/GA4/observation tests, deployment/email configuration,
    secret rotation, production data recovery/reconciliation, operational ownership
    and representative paying brand/agency customer acceptance. No configured

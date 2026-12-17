@@ -4,3 +4,5 @@ node_modules
 **/next-env.d.ts
 package-lock.json
 Marketing_OS_Complete_PRD.html
+
+.landing-export

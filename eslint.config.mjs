@@ -14,5 +14,10 @@ export default defineConfig([
       "@typescript-eslint/no-non-null-assertion": "error",
     },
   },
-  globalIgnores(["**/.next/**", "**/dist/**", "**/next-env.d.ts"]),
+  globalIgnores([
+    "**/.next/**",
+    "**/dist/**",
+    "**/next-env.d.ts",
+    ".landing-export/**",
+  ]),
 ]);

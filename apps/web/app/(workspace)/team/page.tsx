@@ -27,7 +27,7 @@ export default async function TeamPage({
     return (
       <div className="page-content">
         <h1>Choose a brand first.</h1>
-        <Link href="/">Open your workspace</Link>
+        <Link href="/overview">Open your workspace</Link>
       </div>
     );
   const { client, user } = await requireUser();

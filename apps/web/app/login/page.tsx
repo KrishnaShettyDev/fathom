@@ -6,7 +6,7 @@ export const dynamic = "force-dynamic";
 export default async function LoginPage() {
   const client = await createSupabaseClient();
   const { data } = await client.auth.getUser();
-  if (data.user) redirect("/");
+  if (data.user) redirect("/overview");
   return (
     <main className="auth-page">
       <div className="auth-card">

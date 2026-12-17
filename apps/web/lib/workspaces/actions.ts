@@ -30,7 +30,7 @@ export async function createWorkspace(
         "The workspace could not be saved. Please retry; repeated submissions won’t create duplicates.",
     };
   await selectBrandCookie(data);
-  redirect("/");
+  redirect("/overview");
 }
 export async function switchWorkspace(
   _previous: FormState,
@@ -49,10 +49,10 @@ export async function switchWorkspace(
       error: "This workspace is unavailable or your access has changed.",
     };
   await selectBrandCookie(data.id);
-  redirect("/");
+  redirect("/overview");
 }
 export async function clearWorkspaceSelection() {
   await requireUser();
   (await cookies()).delete("fathom-brand");
-  redirect("/");
+  redirect("/overview");
 }

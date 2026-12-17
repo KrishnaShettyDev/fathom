@@ -1,10 +1,10 @@
-import { requireUser } from "../../lib/auth/session";
+import { requireUser } from "../../../lib/auth/session";
 import { randomUUID } from "node:crypto";
 import Link from "next/link";
-import { getWorkspaceContext } from "../../lib/workspaces/context";
-import { OnboardingForm } from "../../components/onboarding-form";
-import { PageHeading } from "../../components/shared";
-import { Icon } from "../../components/icon";
+import { getWorkspaceContext } from "../../../lib/workspaces/context";
+import { OnboardingForm } from "../../../components/onboarding-form";
+import { PageHeading } from "../../../components/shared";
+import { Icon } from "../../../components/icon";
 export default async function OverviewPage() {
   const { activeBrand, selectionDenied } = await getWorkspaceContext();
   if (selectionDenied) return null;

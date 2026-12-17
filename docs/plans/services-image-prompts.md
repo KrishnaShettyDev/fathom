@@ -1,0 +1,14 @@
+# Fathom landing image prompts
+
+Created with the built-in image generation tool. Final project assets are WebP
+derivatives in `apps/web/public/images/marketing/`. Original PNGs remain in the
+generated image library. These are conceptual illustrations, not platform UI,
+campaign evidence, exact company logos or performance data.
+
+## ai-discovery-v1.webp
+
+Use case: stylized-concept. Asset type: premium GEO agency website hero illustration, landscape 3:2. Create a tactile high-end editorial still life for Fathom, matching a warm ivory paper website with cobalt blue accents and restrained Swiss design. Scene: a gently curved sheet of uncoated cream paper rising from a warm ivory tabletop, a beautiful cobalt blue sphere at its center, five small ivory ceramic rounded-square tiles arranged around it in a loose orbital constellation, connected by very fine cobalt threads. Tiles carry simple abstract embossed shapes: interlocking loop, sunburst, four-point sparkle, folded ribbon, geometric asterisk. These are abstract visual metaphors for AI discovery, not exact company logos. One delicate cobalt path passes through all objects. Composition: sculptural, airy, soft natural light from upper left, elegant deep but subtle contact shadows, subtle paper grain. Palette restricted to warm ivory #f8f7f2, cobalt #254de0, muted sage #dcded4, charcoal #20241e. Entire scene fills the canvas, balanced central arrangement with ample clean edges for mobile crop. Sophisticated physical model photography, not a glossy tech render. No words, no lettering, no numbers, no charts, no screens, no UI, no watermarks, no gradients, no neon. Generate one beautiful finished website image.
+
+## ai-paid-media-v1.webp
+
+Use case: stylized-concept. Asset type: premium AI advertising agency editorial website image, landscape 3:2. Brand: Fathom, warm ivory paper #f8f7f2 and cobalt #254de0, muted sage #dcded4 and charcoal #20241e. Create a tactile editorial still life photographed in a high-end design studio: two thick off-white paper cards standing upright on a travertine-like ivory plinth. One card has three very shallow debossed horizontal grooves suggesting an organic answer; distinctly separate next to it, a smaller cobalt blue card has an inset ivory rectangle and a small cobalt ceramic sphere resting nearby, representing a separate paid placement. Behind the cards, a delicate long curved cobalt paper ribbon arcs forward to an ivory circular target. Strong physical forms, restrained materials, genuine paper fibers and ceramic textures, soft upper-left daylight, sculptural shadows, plenty of breathing room, modern editorial sophistication. Clearly conceptual, not a screenshot or product interface. No text, no lettering, no logos, no statistics, no fake metrics, no people, no gradients, no neon. Generate one finished website illustration.

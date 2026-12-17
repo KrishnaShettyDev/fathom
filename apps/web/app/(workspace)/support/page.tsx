@@ -25,7 +25,7 @@ export default async function SupportPage({
     return (
       <div className="page-content">
         <h1>Choose a brand first.</h1>
-        <Link href="/">Open workspace</Link>
+        <Link href="/overview">Open workspace</Link>
       </div>
     );
   const { client } = await requireUser();

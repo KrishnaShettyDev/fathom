@@ -69,7 +69,7 @@ export async function acknowledgeBaseline(
         "Baseline review could not be saved. Check your current brand permissions.",
     };
   revalidatePath("/settings");
-  revalidatePath("/");
+  revalidatePath("/overview");
   return {
     error: "",
     message:

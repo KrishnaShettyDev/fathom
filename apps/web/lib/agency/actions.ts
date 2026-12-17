@@ -81,7 +81,7 @@ export async function acceptInvitation(
     };
   await selectBrandCookie(data);
   revalidatePath("/", "layout");
-  redirect("/");
+  redirect("/overview");
 }
 export async function cancelInvitation(
   _previous: AgencyFormState,

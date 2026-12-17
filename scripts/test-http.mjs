@@ -303,6 +303,42 @@ try {
     end_date: today,
     report_annotation: "Isolated HTTP fixture",
   });
+  const factInput = {
+    target_brand: brand,
+    creation_request_id: randomUUID(),
+    fact_category: "positioning",
+    fact_statement: `Private fact ${id}`,
+    source_note: "Isolated HTTP provenance fixture",
+    source_link: "",
+    fact_owner: "HTTP test owner",
+    review_date: today,
+  };
+  const fact = await rpc(owner, "create_brand_fact", factInput);
+  assert.equal(await rpc(owner, "create_brand_fact", factInput), fact);
+  await rpc(owner, "review_brand_fact", {
+    target_brand: brand,
+    fact_id: fact,
+    expected_version: 1,
+    decision: "approved",
+  });
+  const opportunityInput = {
+    target_brand: brand,
+    creation_request_id: randomUUID(),
+    opportunity_title: `Private opportunity ${id}`,
+    problem_description: "Review the documented brand statement",
+    action_description: "Inspect source provenance",
+    confidence_description: "Explicit isolated test evidence",
+    relevance_description: "Keep approved statements current",
+    affected: "Brand knowledge",
+    effort_size: "small",
+    evidence_fact: fact,
+    evidence_version: 2,
+  };
+  const opportunity = await rpc(owner, "create_opportunity", opportunityInput);
+  assert.equal(
+    await rpc(owner, "create_opportunity", opportunityInput),
+    opportunity,
+  );
   const invitation = await rpc(owner, "create_brand_invitation", {
     target_brand: brand,
     email_address: agency.email,
@@ -371,6 +407,81 @@ try {
       signal: AbortSignal.timeout(30_000),
     });
   }
+  const publicHome = await request("/");
+  assert.equal(publicHome.status, 200);
+  const publicBody = await publicHome.text();
+  assert.ok(publicBody.includes("Forward-deployed"));
+  assert.ok(!publicBody.includes(`Private brand ${id}`));
+  const workspaceHome = await request("/overview", owner);
+  assert.equal(workspaceHome.status, 200);
+  assert.ok((await workspaceHome.text()).includes(`Private brand ${id}`));
+  const anonymousWorkspace = await request("/overview");
+  assert.equal(anonymousWorkspace.status, 307);
+  assert.equal(
+    new URL(anonymousWorkspace.headers.get("location"), origin).pathname,
+    "/login",
+  );
+  const privatePages = [
+    { path: `/knowledge/${fact}`, marker: factInput.fact_statement },
+    {
+      path: `/opportunities/${opportunity}`,
+      marker: opportunityInput.opportunity_title,
+    },
+  ];
+  for (const { path, marker } of privatePages) {
+    const allowed = await request(path, owner);
+    assert.equal(allowed.status, 200);
+    assert.ok((await allowed.text()).includes(marker));
+    const denied = await request(path, other, otherBrand);
+    assert.equal(denied.status, 404);
+    assert.ok(!(await denied.text()).includes(marker));
+    const tampered = await request(path, other, brand);
+    assert.ok(!(await tampered.text()).includes(marker));
+    const delegated = await request(path, agency);
+    assert.equal(delegated.status, 200);
+    assert.ok((await delegated.text()).includes(marker));
+  }
+  const unauthorizedComment = await other.client.rpc("comment_opportunity", {
+    target_brand: brand,
+    opportunity,
+    comment_body: "Unauthorized comment",
+  });
+  assert.equal(unauthorizedComment.error?.code, "42501");
+  const unauthorizedReview = await agency.client.rpc("review_brand_fact", {
+    target_brand: brand,
+    fact_id: fact,
+    expected_version: 2,
+    decision: "archived",
+  });
+  assert.equal(unauthorizedReview.error?.code, "42501");
+  await rpc(owner, "set_agency_capabilities", {
+    target_brand: brand,
+    access_grant: grants.data[0].id,
+    expected_version: 1,
+    requested_capabilities: ["opportunities.manage"],
+  });
+  await rpc(agency, "comment_opportunity", {
+    target_brand: brand,
+    opportunity,
+    comment_body: `Delegated comment ${id}`,
+  });
+  const staleReview = await owner.client.rpc("review_brand_fact", {
+    target_brand: brand,
+    fact_id: fact,
+    expected_version: 1,
+    decision: "archived",
+  });
+  assert.equal(staleReview.error?.code, "40001");
+  await rpc(owner, "comment_opportunity", {
+    target_brand: brand,
+    opportunity,
+    comment_body: `Private comment ${id}`,
+  });
+  assert.ok(
+    (
+      await (await request(`/opportunities/${opportunity}`, owner)).text()
+    ).includes(`Private comment ${id}`),
+  );
   const anonymous = await request(`/api/reports/${report}/download`);
   assert.equal(anonymous.status, 401);
   assert.ok(!(await anonymous.text()).includes(`Private report ${id}`));
@@ -469,6 +580,16 @@ try {
     404,
     "Existing cookie loses access immediately after revocation",
   );
+  for (const { path, marker } of privatePages) {
+    const revoked = await request(path, agency);
+    assert.ok(!(await revoked.text()).includes(marker));
+  }
+  const revokedComment = await agency.client.rpc("comment_opportunity", {
+    target_brand: brand,
+    opportunity,
+    comment_body: "Revoked comment",
+  });
+  assert.equal(revokedComment.error?.code, "42501");
   const revokedList = await agency.client.from("client_reports").select("id");
   assert.equal(revokedList.error, null);
   assert.deepEqual(revokedList.data, []);
@@ -529,7 +650,7 @@ try {
   authUnavailable = false;
   restUnavailable = false;
   console.log(
-    "PASS: real OTP cookies, production Next pages/downloads, separate tenant denial, actual HTTP RPC enforcement, owner export scoping, selection-cookie tampering, support expiry, same-session agency revocation and safe auth/database outage responses.",
+    "PASS: real OTP cookies, production Next pages/downloads, separate tenant denial, knowledge/opportunity pages, exact-version fact review, comment permissions, actual HTTP RPC enforcement, owner export scoping, selection-cookie tampering, support expiry, same-session agency revocation and safe auth/database outage responses.",
   );
 } finally {
   const cleanupErrors = [];

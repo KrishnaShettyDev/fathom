@@ -40,7 +40,7 @@ export async function verifyCode(
       error:
         "The code could not be verified. Check it or request a new one after a minute.",
     };
-  redirect("/");
+  redirect("/overview");
 }
 export async function signOut() {
   const client = await createSupabaseClient(true);
