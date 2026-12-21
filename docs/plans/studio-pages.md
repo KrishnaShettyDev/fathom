@@ -94,3 +94,29 @@ showed a height difference. The Next.js advisory interrupted
 `FATHOM_SITE_URL=https://fathom-lac.vercel.app/ node node_modules/next/dist/bin/next build --webpack`
 passed inside the generated source directory. The advisory remains unresolved.
 Locally verified. `npm run check` passed on retry with 46 tests. `git diff --check` passed.
+
+## STUDIO-17 — four storefronts
+
+Add the four owner-supplied links to the existing studio work grid in apps/web.
+Keep the two apps and earlier projects intact. No Phase One or deployment changes.
+
+1. Use public artwork from the storefronts. Norela currently redirects to its
+   coming-soon page, so use the public logo and label the project accordingly.
+2. Add the four Web entries and test distinct URLs, images and category counts.
+3. Verify 14 All, 12 Web, 2 Apps, working links, loaded covers and no overflow
+   in Chromium. Run npm run check, the landing export and git diff --check.
+
+Public image sources in card order
+
+- [Miss Poster](https://missposter.shop/cdn/shop/files/PinkSheep_05_71a6e74f-6595-454a-9439-880e4a5f1ea7.jpg?v=1793582395&width=768)
+- [ProBrush](https://probrush.dk/cdn/shop/files/8i1_airstyler_miljopers_closeup_1x1_1.jpg?v=1754140011&width=768)
+- [The Fleece Brand](https://thefleecebrand.com/cdn/shop/files/hf_20260928_063727_e0faa138-2d43-40db-ab51-cdf89f785140.png?v=1790578035&width=768)
+- [Norela](https://norela.no/cdn/shop/files/NorelaBlank.png?v=1741559764)
+
+Locally verified. `npm run check` passed on retry with 47 tests. The existing
+Next.js advisory interrupted `FATHOM_SITE_URL=https://fathom-lac.vercel.app npm run build:landing`.
+After syncing the final shawls and blankets label, `FATHOM_SITE_URL=https://fathom-lac.vercel.app/ node node_modules/next/dist/bin/next build --webpack`
+passed from the generated source directory. The advisory remains.
+`node /private/tmp/fathom-work.cjs` passed at 320, 390, 820 and 1440 px for all
+three filter counts, destinations, loaded covers and overflow. Inspected the
+desktop grid. `git diff --check` passed.

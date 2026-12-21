@@ -62,13 +62,13 @@ test("invalid, private, credential-bearing and non-origin SEO configuration fail
 });
 
 import { services, projects } from "./studio.js";
-test("The studio publishes the five services and ten distinct HTTPS projects", () => {
+test("The studio publishes the five services and fourteen distinct HTTPS projects", () => {
   const graph = marketingStructuredData(undefined);
   assert.equal(services.length, 5);
   for (const service of services)
     assert.ok(JSON.stringify(graph).includes(service.name));
-  assert.equal(new Set(projects.map((p) => p.url)).size, 10);
-  assert.equal(projects.filter((p) => p.type === "Web").length, 8);
+  assert.equal(new Set(projects.map((p) => p.url)).size, 14);
+  assert.equal(projects.filter((p) => p.type === "Web").length, 12);
   assert.equal(
     projects.find((p) => p.url === "https://northernautoglasslondon.ca/")?.type,
     "Web",
@@ -78,13 +78,26 @@ test("The studio publishes the five services and ten distinct HTTPS projects", (
   assert.equal(projects.filter((p) => p.type === "Apps").length, 2);
 });
 
+test("The four storefronts have separate Web links", () => {
+  for (const [name, url] of [
+    ["Miss Poster", "https://missposter.shop/"],
+    ["ProBrush", "https://probrush.dk/"],
+    ["The Fleece Brand", "https://thefleecebrand.com/"],
+    ["Norela", "https://norela.no/"],
+  ]) {
+    const project = projects.find((p) => p.name === name);
+    assert.equal(project?.url, url);
+    assert.equal(project?.type, "Web");
+  }
+});
+
 test("Every service and project has distinct artwork", async () => {
   const { readFile } = await import("node:fs/promises");
   const names = [
     ...services.map(({ id }) => id),
     ...projects.map(({ image }) => image),
   ];
-  assert.equal(new Set(names).size, 15);
+  assert.equal(new Set(names).size, 19);
   const files = new Set<string>();
   for (const name of [...names, "meadow", "sun"]) {
     const file = new URL(
@@ -95,7 +108,7 @@ test("Every service and project has distinct artwork", async () => {
     assert.equal(bytes.toString("ascii", 8, 12), "WEBP");
     files.add(bytes.toString("base64"));
   }
-  assert.equal(files.size, 17);
+  assert.equal(files.size, 21);
 });
 
 test("Each stamp pairs with one other service and every service gets a turn", () => {
